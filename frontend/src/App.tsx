@@ -295,18 +295,18 @@ export default function App() {
         mode === 'public'
           ? publicPage
           : mode === 'student'
-          ? studentPage
-          : mode === 'teacher'
-          ? teacherPage
-          : adminPage;
+            ? studentPage
+            : mode === 'teacher'
+              ? teacherPage
+              : adminPage;
       const targetParams =
         mode === 'public'
           ? publicNavParams
           : mode === 'student'
-          ? studentNavParams
-          : mode === 'teacher'
-          ? teacherNavParams
-          : adminNavParams;
+            ? studentNavParams
+            : mode === 'teacher'
+              ? teacherNavParams
+              : adminNavParams;
       pushHistoryState(mode, targetPage, targetParams);
     }
   };
@@ -1400,19 +1400,19 @@ export default function App() {
         : (activePortal === 'public'
           ? publicPage
           : activePortal === 'student'
-          ? studentPage
-          : activePortal === 'teacher'
-          ? teacherPage
-          : adminPage);
+            ? studentPage
+            : activePortal === 'teacher'
+              ? teacherPage
+              : adminPage);
       const activeParams = isRootPath
         ? {}
         : (activePortal === 'public'
           ? publicNavParams
           : activePortal === 'student'
-          ? studentNavParams
-          : activePortal === 'teacher'
-          ? teacherNavParams
-          : adminNavParams);
+            ? studentNavParams
+            : activePortal === 'teacher'
+              ? teacherNavParams
+              : adminNavParams);
       replaceHistoryState(activePortal, activePage, activeParams);
     }
 
@@ -1586,13 +1586,13 @@ export default function App() {
   if (portalMode === 'public') {
     const studentUser = currentUserAccount?.role === 'student'
       ? {
-          id: currentUserAccount.id,
-          name: currentUserAccount.full_name || currentUserAccount.email,
-          email: currentUserAccount.email,
-          role: 'student' as const,
-          joinDate: currentUserAccount.created_at || '',
-          preferences: { theme: 'dark' as const, leaderboardOptIn: true, emailNotifications: true },
-        }
+        id: currentUserAccount.id,
+        name: currentUserAccount.full_name || currentUserAccount.email,
+        email: currentUserAccount.email,
+        role: 'student' as const,
+        joinDate: currentUserAccount.created_at || '',
+        preferences: { theme: 'dark' as const, leaderboardOptIn: true, emailNotifications: true },
+      }
       : null;
 
     if (publicPage === 'about') {
